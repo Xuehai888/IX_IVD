@@ -1,0 +1,102 @@
+IVDStatistics（芸豆荚IVD统计程序）定量试剂
+
+一、统计方法
+　　计算方法均来源于经典的文献或统计学软件，结果和SPSS，SAS、MedCalc等软件相同，主要计算方法如下：
+a）基础计算
+依据文献[1]和EXCEL，对于数量为n，值为Xi一组数据：相关计算方法：
+　　均值：
+　　标准差：
+　　偏度：Skew= 
+　　峰度：Kurt=
+
+b)直方图
+    划分等份相同的情况下，频数和分布图与EXCEL，SPSS一致。
+
+c) 正态分布
+　　依据文献2，D'Agostino正态性检验，是公认较好检验方法，先测定偏度和峰度，然后计算出综合值，进行卡方检验，判定结果，，式中Zg1，Zg2计算方法比较复杂，需编程实现。本结果和MedCalc相同。
+　　依据文献[3]，Shapiro Wilk正态性检验，是公认较好检验方法，算法复杂，需编程实现。本结果和SPSS相同。
+
+d) 配对检验
+    依据文献1，配对t检验方法：
+t=，式中，d为配对差值；再根据t，v值和分布函数计算出对应的概率P值。
+   配对秩和检验计算方法：先对资料进行编秩，求正负秩和T，然后将绝对值小的秩和代入以下公式，求ZC值，再根据ZC值和标准正态分布函数，计算出概率值P。
+   ，式中T秩和，n为配对数，tj为第j个相同秩次的个数。
+
+e) 简单线性回归分析和散点图
+　　依据文献1，配对X,Y的两组数据，线性方程为：Y=a+bX。式中：
+　　b=，a=。
+　　回归模型检验采用方法分析进行：
+　　式中：SS回=，SS剩=，为对应Y的估算值。
+　　回归系数b的标准误Se(b)= ，式中，；
+　　回归系数b的95%可信区间为：；检验采用t检验，t=b/Se(b)，v=n-2。
+　　截距a 的标准误Se(a)= ；95%可信区间为：
+　　截距a检验采用t检验，t=a/Se(a)，v=n-2。
+　　程序以对照试剂为X，考核试剂为Y作散点图，和SPSS，EXCEL分布形式一致。
+　　
+f) 相关分析
+　　依据文献1，Pearson简单相关分析计算：
+　　r=，，v=n-2，
+　　置信区间计算：先将r作Z变换，，，
+再进行ρ变换，计算出置信区间：，
+　 Spearman秩相关分析计算方法：先对两组数据进行编秩，然后将秩次分别作为X，Y，然后按简单相关分析计算。
+g) Bland-Altam分析
+　　依据文献[4]，以两试剂均值为横度坐标，差值为纵坐标，差值的均值d±1.96SD作为一致性界限作图。图形和MedCalc分布一致。
+
+二、SPSS、MedCalc计算结果对比（结果一致）
+以200个配对数据为例，结果如下 ：
+1) 基础数据：
+本程序
+
+SPSS
+
+2) 正态性检验
+本程序
+
+
+SPSS(shapiro wilk)
+
+ Medcalc(D'Agostino)
+
+3) 配对检验
+本程序
+
+
+SPSS
+
+
+
+4) 回归分析
+本程序
+
+SPSS
+
+
+5）相关分析
+本程序
+
+
+SPSS
+
+6) Bland Altam分析
+本程序
+
+MedCalc
+
+7）散点图
+本程序
+
+SPSS
+
+8) 直方图
+本程序
+
+MedCalc
+
+
+
+参考文献
+1、 颜红主编. 医学统计学(第2版)，人民卫生出版社.2010
+2、 Sheskin DJ. Handbook of parametric and nonparametric statistical procedures. 3rd ed. 2004. Boca Raton: Chapman & Hall /CRC. 
+3、 Royston, P.. Remark AS R94:A Remark on Algorithm AS181:The W-test for Normality. Journal of the. Royal Statistical Society, 1995. 44(4): 547-551.
+4、 陈卉. Bland-Altman分析在临床测量方法一致性评价中的应用. 中国卫生统计. 2007. 24(3):308-309
+
